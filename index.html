@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURORA X1 NEO — Ultra‑Modern Neon Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================
+       THEME — Futuristic Neon
+       ========================= */
+    :root{
+      --bg:#07070d;                /* deep space */
+      --card:#0d0f1a;              /* glass panel */
+      --text:#e7ebff;              /* off-white */
+      --muted:#8b93b5;
+      --primary:#00f5ff;           /* neon cyan */
+      --secondary:#b26bff;         /* neon purple */
+      --accent:#20ff9c;            /* neon green */
+      --danger:#ff4d6d;            /* neon pink */
+      --ring: 0 0 28px rgba(0,245,255,.45), 0 0 68px rgba(178,107,255,.25);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial; color:var(--text); background:var(--bg); overflow-x:hidden}
+
+    /* Animated gradient mesh background */
+    .bg{
+      position:fixed; inset:0; z-index:-2; filter:blur(60px) saturate(120%);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(0,245,255,.25), transparent 60%),
+        radial-gradient(900px 420px at 120% 20%, rgba(178,107,255,.22), transparent 60%),
+        radial-gradient(700px 400px at 30% 110%, rgba(32,255,156,.18), transparent 60%),
+        linear-gradient(180deg, #06060a 0%, #090a12 100%);
+      animation: pulse 12s ease-in-out infinite alternate;
+    }
+    @keyframes pulse{0%{transform:translateY(0)}100%{transform:translateY(-18px)}}
+
+    /* Floating particles */
+    .dots::before,.dots::after{
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; background-image:
+        radial-gradient(circle 2px at 10% 20%, rgba(255,255,255,.12) 99%, transparent 100%),
+        radial-gradient(circle 1.5px at 80% 30%, rgba(255,255,255,.08) 99%, transparent 100%),
+        radial-gradient(circle 1.2px at 40% 80%, rgba(255,255,255,.09) 99%, transparent 100%);
+      background-repeat:no-repeat; animation: twinkle 9s linear infinite;
+    }
+    @keyframes twinkle{from{transform:translateY(0)}to{transform:translateY(-40px)}}
+
+    /* Container & cards */
+    .wrap{max-width:1200px;margin:0 auto;padding:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); box-shadow: var(--ring); backdrop-filter: blur(12px)}
+
+    /* HERO */
+    .hero{display:grid; gap:26px; grid-template-columns: 1.2fr .8fr; padding:34px}
+    @media (max-width: 900px){.hero{grid-template-columns:1fr}}
+    .title{font-size: clamp(36px, 4.6vw, 64px); line-height:1.05; margin:0}
+    .badge{display:inline-flex; gap:8px; align-items:center; font-weight:700; letter-spacing:.5px; font-size:12px; padding:7px 12px; border-radius:999px; border:1px solid rgba(0,245,255,.45); color:#bffcff; background:linear-gradient(135deg, rgba(0,245,255,.12), rgba(178,107,255,.12))}
+    .lead{color:var(--muted); margin-top:10px}
+    .price{font-size: clamp(22px, 2.1vw, 32px); font-weight:800; color:var(--accent); text-shadow:0 0 18px rgba(32,255,156,.35)}
+
+    /* 3D tilt mockup */
+    .mock{ perspective:1200px; }
+    .device{position:relative; border-radius:18px; overflow:hidden; transform-style:preserve-3d; transform: rotateY(-8deg) rotateX(4deg); transition: transform .6s ease; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 40px rgba(0,245,255,.25)}
+    .device:hover{transform: rotateY(0deg) rotateX(0deg)}
+    .device img{display:block; width:100%; height:auto}
+    .glow{position:absolute; inset:-3px; border-radius:20px; border:2px solid transparent; background:linear-gradient(120deg, var(--primary), transparent 30%, transparent 70%, var(--secondary)) border-box; mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events:none; filter:drop-shadow(0 0 18px rgba(0,245,255,.45))}
+
+    /* CTA */
+    .actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:14px}
+    .btn{position:relative; display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:16px; text-decoration:none; font-weight:800; letter-spacing:.2px; color:#041b1d; background:linear-gradient(135deg, var(--primary), var(--secondary)); border:1px solid rgba(255,255,255,.18); box-shadow: 0 18px 40px rgba(178,107,255,.28), 0 14px 28px rgba(0,245,255,.26); transform: translateZ(0); transition: transform .2s ease}
+    .btn:hover{transform: translateY(-2px)}
+    .ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.18); box-shadow:none}
+
+    /* Sections */
+    section{margin-top:28px}
+    .sec{padding:26px}
+    .sec h2{margin:0 0 12px; font-size: clamp(22px, 2.2vw, 30px)}
+
+    /* Specs grid */
+    .grid{display:grid; gap:16px}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width: 900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+    .spec{padding:16px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); position:relative; overflow:hidden}
+    .spec svg{width:22px; height:22px; margin-right:8px; opacity:.9}
+    .kv{display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px}
+    .vv{font-weight:800; font-size:18px; margin-top:6px}
+
+    /* Features chips */
+    .chips{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{padding:10px 12px; border-radius:999px; font-weight:700; border:1px solid rgba(255,255,255,.12); background:linear-gradient(135deg, rgba(0,245,255,.12), rgba(178,107,255,.12))}
+
+    /* Carousel */
+    .carousel{display:grid; grid-auto-flow:column; grid-auto-columns:85%; gap:18px; overflow-x:auto; scroll-snap-type: x mandatory; padding:8px 6px 6px}
+    .slide{position:relative; scroll-snap-align:center; border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,.12); box-shadow:0 12px 40px rgba(0,0,0,.5)}
+    .slide img{display:block; width:100%; height:420px; object-fit:cover}
+    .slide figcaption{position:absolute; left:12px; bottom:10px; padding:8px 10px; border-radius:12px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); font-size:12px}
+
+    /* Comparison cards */
+    .compare{display:grid; gap:16px; grid-template-columns:repeat(3,1fr)}
+    @media (max-width: 900px){.compare{grid-template-columns:1fr}}
+    .vs{padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02))}
+    .vs h3{margin:0 0 6px}
+    .ok{color:var(--accent); font-weight:800}
+
+    /* Pitch formatting */
+    .pitch p{margin:10px 0; line-height:1.65}
+    .highlight{color:var(--primary); text-shadow:0 0 18px rgba(0,245,255,.35)}
+
+    /* Scroll reveal */
+    .reveal{opacity:0; transform:translateY(18px); transition: all .8s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Presenter mode */
+    .presenter-toggle{position:fixed; right:18px; bottom:18px; z-index:20}
+    body.presenter{font-size:120%}
+    body.presenter .title{font-size:clamp(44px,6vw,76px)}
+    body.presenter .pitch{font-size:1.1em}
+    body.presenter .cursor{display:none}
+
+    /* Cursor glow */
+    .cursor{position:fixed; width:160px; height:160px; border-radius:50%; pointer-events:none; mix-blend-mode:screen; background: radial-gradient(closest-side, rgba(0,245,255,.22), transparent 70%); left:-9999px; top:-9999px; filter: blur(14px); z-index:5}
+
+    /* Print */
+    @media print{ .presenter-toggle, .carousel{display:none} body{background:#fff} .card{box-shadow:none} }
+  </style>
+</head>
+<body class="dots">
+  <div class="bg"></div>
+  <div class="cursor" id="cursor"></div>
+
+  <div class="wrap">
+    <header class="card hero reveal">
+      <div>
+        <span class="badge">English Task — Sales Pitch</span>
+        <h1 class="title">AURORA <span class="highlight">X1 NEO</span></h1>
+        <p class="lead">Ultra‑portable, neon‑powered performance for study, creativity and play.</p>
+        <p class="price">Only €1,199</p>
+        <div class="actions">
+          <a class="btn" href="#pitch" aria-label="Jump to sales pitch">Read the 2–3 minute pitch →</a>
+          <a class="btn ghost" href="#gallery" aria-label="See product images">View images</a>
+        </div>
+      </div>
+      <div class="mock">
+        <div class="device">
+          <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?q=80&w=1600&auto=format&fit=crop" alt="Futuristic laptop mockup with neon lighting"/>
+          <span class="glow"></span>
+        </div>
+      </div>
+    </header>
+
+    <section id="specs" class="card sec reveal">
+      <h2>Core Specifications</h2>
+      <div class="grid grid-2">
+        <div class="spec">
+          <div class="kv">Processor</div>
+          <div class="vv">Intel® Core™ i7‑13700H (14‑core, up to 5.0 GHz)</div>
+        </div>
+        <div class="spec">
+          <div class="kv">RAM</div>
+          <div class="vv">16 GB LPDDR5 (up to 32 GB)</div>
+        </div>
+        <div class="spec">
+          <div class="kv">Storage</div>
+          <div class="vv">1 TB NVMe SSD — 7,000 MB/s</div>
+        </div>
+        <div class="spec">
+          <div class="kv">Screen size</div>
+          <div class="vv">15.6" QHD (2560×1440) 165 Hz</div>
+        </div>
+      </div>
+      <div class="chips" style="margin-top:14px">
+        <span class="chip">Wi‑Fi 6E</span>
+        <span class="chip">Thunderbolt 4 ×2</span>
+        <span class="chip">HDMI 2.1</span>
+        <span class="chip">Aluminium unibody</span>
+        <span class="chip">Stylus + touch</span>
+      </div>
+    </section>
+
+    <section id="features" class="card sec reveal">
+      <h2>Extra Features that Make It Irresistible</h2>
+      <div class="grid grid-3">
+        <div class="spec"><div class="kv">Colour</div><div class="vv">Nebula Black with neon edge glow</div></div>
+        <div class="spec"><div class="kv">Weight</div><div class="vv">1.45 kg — lighter than most 15" laptops</div></div>
+        <div class="spec"><div class="kv">Battery</div><div class="vv">Up to 12 hours · 50% in 30 minutes</div></div>
+        <div class="spec"><div class="kv">Touch</div><div class="vv">10‑point + stylus support</div></div>
+        <div class="spec"><div class="kv">Design</div><div class="vv">CNC aluminium · 16.5 mm thin</div></div>
+        <div class="spec"><div class="kv">Cooling</div><div class="vv">Vapour‑chamber silent cooling</div></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="card sec reveal">
+      <h2>Gallery</h2>
+      <div class="carousel" aria-label="Product images">
+        <figure class="slide">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1600&auto=format&fit=crop" alt="Side view of a sleek laptop with neon reflections"/>
+          <figcaption>Ultra‑thin profile</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="https://images.unsplash.com/photo-1557180295-76eee20ae8aa?q=80&w=1600&auto=format&fit=crop" alt="Keyboard with cyan and purple neon lighting"/>
+          <figcaption>Backlit precision keyboard</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" alt="Laptop on desk with futuristic lighting"/>
+          <figcaption>Made for study & creativity</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="compare" class="card sec reveal">
+      <h2>Comparison Statements</h2>
+      <div class="compare">
+        <div class="vs"><h3>Speed</h3><p><span class="ok">Faster than</span> typical mid‑range laptops thanks to a 14‑core CPU and LPDDR5 RAM.</p></div>
+        <div class="vs"><h3>Storage</h3><p><span class="ok">More storage than</span> entry‑level models — 1 TB ultra‑fast NVMe.</p></div>
+        <div class="vs"><h3>Portability</h3><p><span class="ok">Lighter than</span> many 15‑inch competitors at 1.45 kg with long battery life.</p></div>
+      </div>
+    </section>
+
+    <section id="pitch" class="card sec reveal pitch">
+      <h2>Sales Pitch (2–3 minutes)</h2>
+      <p><strong>Our computer is the best because</strong> it blends speed, battery life, and a futuristic design. With a 14‑core Intel i7 and 16 GB of LPDDR5, apps open instantly and multitasking stays smooth. The <strong>1 TB SSD</strong> means <strong>you will never run out of space again</strong> for photos, videos, and projects. The <strong>15.6‑inch QHD display at 165 Hz</strong> looks clearer and smoother than standard 60 Hz screens.</p>
+      <p><strong>It will help you</strong> finish homework faster, edit videos without delays, and relax with high‑FPS gaming. <strong>It is lighter than</strong> most 15‑inch laptops so you can carry it daily. The battery <strong>lasts up to 12 hours</strong>, and fast charging gives you 50% in just 30 minutes.</p>
+      <p><strong>Compared with others</strong>, the AURORA X1 NEO <strong>is faster than</strong> typical mid‑range laptops, <strong>has more storage than</strong> many entry devices, and <strong>offers a sharper, smoother screen than</strong> most in its class. The touch screen and stylus add versatility for drawing and note‑taking.</p>
+      <p><strong>Price and name:</strong> Our computer is called <em>AURORA X1 NEO</em> and it <strong>only costs €1,199</strong>. If you want a machine that looks modern and works reliably, choose AURORA X1 NEO.</p>
+    </section>
+
+    <footer class="card sec reveal" style="text-align:center">
+      <p class="muted">Final step: After all presentations, the class will vote for the best computer and decide which one to buy.</p>
+    </footer>
+  </div>
+
+  <button class="presenter-toggle btn" id="presentBtn" title="Presenter mode">Presenter mode</button>
+
+  <script>
+  (()=>{
+    // Scroll reveal (scoped)
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') })
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Cursor glow (scoped)
+    const cursorEl = document.getElementById('cursor');
+    window.addEventListener('mousemove', (e)=>{
+      cursorEl.style.left = (e.pageX-80)+'px';
+      cursorEl.style.top = (e.pageY-80)+'px';
+    });
+
+    // Presenter mode (scoped)
+    const presentBtn = document.getElementById('presentBtn');
+    presentBtn.addEventListener('click', ()=>{
+      document.body.classList.toggle('presenter');
+      presentBtn.textContent = document.body.classList.contains('presenter') ? 'Exit presenter mode' : 'Presenter mode';
+    });
+
+    // Smooth carousel mouse wheel support (scoped)
+    const carousel = document.querySelector('.carousel');
+    if (carousel) {
+      carousel.addEventListener('wheel', (e)=>{
+        if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+          e.preventDefault();
+          carousel.scrollBy({left: e.deltaY, behavior:'smooth'});
+        }
+      }, {passive:false});
+    }
+  })();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURORA X1 NEO — Ultra‑Modern Neon Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================
+       THEME — Futuristic Neon
+       ========================= */
+    :root{
+      --bg:#07070d;                /* deep space */
+      --card:#0d0f1a;              /* glass panel */
+      --text:#e7ebff;              /* off-white */
+      --muted:#8b93b5;
+      --primary:#00f5ff;           /* neon cyan */
+      --secondary:#b26bff;         /* neon purple */
+      --accent:#20ff9c;            /* neon green */
+      --danger:#ff4d6d;            /* neon pink */
+      --ring: 0 0 28px rgba(0,245,255,.45), 0 0 68px rgba(178,107,255,.25);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial; color:var(--text); background:var(--bg); overflow-x:hidden}
+
+    /* Animated gradient mesh background */
+    .bg{
+      position:fixed; inset:0; z-index:-2; filter:blur(60px) saturate(120%);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(0,245,255,.25), transparent 60%),
+        radial-gradient(900px 420px at 120% 20%, rgba(178,107,255,.22), transparent 60%),
+        radial-gradient(700px 400px at 30% 110%, rgba(32,255,156,.18), transparent 60%),
+        linear-gradient(180deg, #06060a 0%, #090a12 100%);
+      animation: pulse 12s ease-in-out infinite alternate;
+    }
+    @keyframes pulse{0%{transform:translateY(0)}100%{transform:translateY(-18px)}}
+
+    /* Floating particles */
+    .dots::before,.dots::after{
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; background-image:
+        radial-gradient(circle 2px at 10% 20%, rgba(255,255,255,.12) 99%, transparent 100%),
+        radial-gradient(circle 1.5px at 80% 30%, rgba(255,255,255,.08) 99%, transparent 100%),
+        radial-gradient(circle 1.2px at 40% 80%, rgba(255,255,255,.09) 99%, transparent 100%);
+      background-repeat:no-repeat; animation: twinkle 9s linear infinite;
+    }
+    @keyframes twinkle{from{transform:translateY(0)}to{transform:translateY(-40px)}}
+
+    /* Container & cards */
+    .wrap{max-width:1200px;margin:0 auto;padding:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); box-shadow: var(--ring); backdrop-filter: blur(12px)}
+
+    /* HERO */
+    .hero{display:grid; gap:26px; grid-template-columns: 1.2fr .8fr; padding:34px}
+    @media (max-width: 900px){.hero{grid-template-columns:1fr}}
+    .title{font-size: clamp(36px, 4.6vw, 64px); line-height:1.05; margin:0}
+    .badge{display:inline-flex; gap:8px; align-items:center; font-weight:700; letter-spacing:.5px; font-size:12px; padding:7px 12px; border-radius:999px; border:1px solid rgba(0,245,255,.45); color:#bffcff; background:linear-gradient(135deg, rgba(0,245,255,.12), rgba(178,107,255,.12))}
+    .lead{color:var(--muted); margin-top:10px}
+    .price{font-size: clamp(22px, 2.1vw, 32px); font-weight:800; color:var(--accent); text-shadow:0 0 18px rgba(32,255,156,.35)}
+
+    /* 3D tilt mockup */
+    .mock{ perspective:1200px; }
+    .device{position:relative; border-radius:18px; overflow:hidden; transform-style:preserve-3d; transform: rotateY(-8deg) rotateX(4deg); transition: transform .6s ease; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 40px rgba(0,245,255,.25)}
+    .device:hover{transform: rotateY(0deg) rotateX(0deg)}
+    .device img{display:block; width:100%; height:auto}
+    .glow{position:absolute; inset:-3px; border-radius:20px; border:2px solid transparent; background:linear-gradient(120deg, var(--primary), transparent 30%, transparent 70%, var(--secondary)) border-box; mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events:none; filter:drop-shadow(0 0 18px rgba(0,245,255,.45))}
+
+    /* CTA */
+    .actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:14px}
+    .btn{position:relative; display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:16px; text-decoration:none; font-weight:800; letter-spacing:.2px; color:#041b1d; background:linear-gradient(135deg, var(--primary), var(--secondary)); border:1px solid rgba(255,255,255,.18); box-shadow: 0 18px 40px rgba(178,107,255,.28), 0 14px 28px rgba(0,245,255,.26); transform: translateZ(0); transition: transform .2s ease}
+    .btn:hover{transform: translateY(-2px)}
+    .ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.18); box-shadow:none}
+
+    /* Sections */
+    section{margin-top:28px}
+    .sec{padding:26px}
+    .sec h2{margin:0 0 12px; font-size: clamp(22px, 2.2vw, 30px)}
+
+    /* Specs grid */
+    .grid{display:grid; gap:16px}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width: 900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+    .spec{padding:16px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); position:relative; overflow:hidden}
+    .spec svg{width:22px; height:22px; margin-right:8px; opacity:.9}
+    .kv{display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px}
+    .vv{font-weight:800; font-size:18px; margin-top:6px}
+
+    /* Features chips */
+    .chips{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{padding:10px 12px; border-radius:999px; font-weight:700; border:1px solid rgba(255,255,255,.12); background:linear-gradient(135deg, rgba(0,245,255,.12), rgba(178,107,255,.12))}
+
+    /* Carousel */
+    .carousel{display:grid; grid-auto-flow:column; grid-auto-columns:85%; gap:18px; overflow-x:auto; scroll-snap-type: x mandatory; padding:8px 6px 6px}
+    .slide{position:relative; scroll-snap-align:center; border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,.12); box-shadow:0 12px 40px rgba(0,0,0,.5)}
+    .slide img{display:block; width:100%; height:420px; object-fit:cover}
+    .slide figcaption{position:absolute; left:12px; bottom:10px; padding:8px 10px; border-radius:12px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); font-size:12px}
+
+    /* Comparison cards */
+    .compare{display:grid; gap:16px; grid-template-columns:repeat(3,1fr)}
+    @media (max-width: 900px){.compare{grid-template-columns:1fr}}
+    .vs{padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02))}
+    .vs h3{margin:0 0 6px}
+    .ok{color:var(--accent); font-weight:800}
+
+    /* Pitch formatting */
+    .pitch p{margin:10px 0; line-height:1.65}
+    .highlight{color:var(--primary); text-shadow:0 0 18px rgba(0,245,255,.35)}
+
+    /* Scroll reveal */
+    .reveal{opacity:0; transform:translateY(18px); transition: all .8s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Presenter mode */
+    .presenter-toggle{position:fixed; right:18px; bottom:18px; z-index:20}
+    .presenter body{font-size:120%}
+
+    /* Cursor glow */
+    .cursor{position:fixed; width:160px; height:160px; border-radius:50%; pointer-events:none; mix-blend-mode:screen; background: radial-gradient(closest-side, rgba(0,245,255,.22), transparent 70%); left:-9999px; top:-9999px; filter: blur(14px); z-index:5}
+
+    /* Print */
+    @media print{ .presenter-toggle, .carousel{display:none} body{background:#fff} .card{box-shadow:none} }
+  </style>
+</head>
+<body class="dots">
+  <div class="bg"></div>
+  <div class="cursor" id="cursor"></div>
+
+  <div class="wrap">
+    <header class="card hero reveal">
+      <div>
+        <span class="badge">English Task — Sales Pitch</span>
+        <h1 class="title">AURORA <span class="highlight">X1 NEO</span></h1>
+        <p class="lead">Ultra‑portable, neon‑powered performance for study, creativity and play.</p>
+        <p class="price">Only €1,199</p>
+        <div class="actions">
+          <a class="btn" href="#pitch" aria-label="Jump to sales pitch">Read the 2–3 minute pitch →</a>
+          <a class="btn ghost" href="#gallery" aria-label="See product images">View images</a>
+        </div>
+      </div>
+      <div class="mock">
+        <div class="device">
+          <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?q=80&w=1600&auto=format&fit=crop" alt="Futuristic laptop mockup with neon lighting"/>
+          <span class="glow"></span>
+        </div>
+      </div>
+    </header>
+
+    <section id="specs" class="card sec reveal">
+      <h2>Core Specifications</h2>
+      <div class="grid grid-2">
+        <div class="spec">
+          <div class="kv">Processor</div>
+          <div class="vv">Intel® Core™ i7‑13700H (14‑core, up to 5.0 GHz)</div>
+        </div>
+        <div class="spec">
+          <div class="kv">RAM</div>
+          <div class="vv">16 GB LPDDR5 (up to 32 GB)</div>
+        </div>
+        <div class="spec">
+          <div class="kv">Storage</div>
+          <div class="vv">1 TB NVMe SSD — 7,000 MB/s</div>
+        </div>
+        <div class="spec">
+          <div class="kv">Screen size</div>
+          <div class="vv">15.6" QHD (2560×1440) 165 Hz</div>
+        </div>
+      </div>
+      <div class="chips" style="margin-top:14px">
+        <span class="chip">Wi‑Fi 6E</span>
+        <span class="chip">Thunderbolt 4 ×2</span>
+        <span class="chip">HDMI 2.1</span>
+        <span class="chip">Aluminium unibody</span>
+        <span class="chip">Stylus + touch</span>
+      </div>
+    </section>
+
+    <section id="features" class="card sec reveal">
+      <h2>Extra Features that Make It Irresistible</h2>
+      <div class="grid grid-3">
+        <div class="spec"><div class="kv">Colour</div><div class="vv">Nebula Black with neon edge glow</div></div>
+        <div class="spec"><div class="kv">Weight</div><div class="vv">1.45 kg — lighter than most 15" laptops</div></div>
+        <div class="spec"><div class="kv">Battery</div><div class="vv">Up to 12 hours · 50% in 30 minutes</div></div>
+        <div class="spec"><div class="kv">Touch</div><div class="vv">10‑point + stylus support</div></div>
+        <div class="spec"><div class="kv">Design</div><div class="vv">CNC aluminium · 16.5 mm thin</div></div>
+        <div class="spec"><div class="kv">Cooling</div><div class="vv">Vapour‑chamber silent cooling</div></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="card sec reveal">
+      <h2>Gallery</h2>
+      <div class="carousel" aria-label="Product images">
+        <figure class="slide">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1600&auto=format&fit=crop" alt="Side view of a sleek laptop with neon reflections"/>
+          <figcaption>Ultra‑thin profile</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="https://images.unsplash.com/photo-1557180295-76eee20ae8aa?q=80&w=1600&auto=format&fit=crop" alt="Keyboard with cyan and purple neon lighting"/>
+          <figcaption>Backlit precision keyboard</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" alt="Laptop on desk with futuristic lighting"/>
+          <figcaption>Made for study & creativity</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="compare" class="card sec reveal">
+      <h2>Comparison Statements</h2>
+      <div class="compare">
+        <div class="vs"><h3>Speed</h3><p><span class="ok">Faster than</span> typical mid‑range laptops thanks to a 14‑core CPU and LPDDR5 RAM.</p></div>
+        <div class="vs"><h3>Storage</h3><p><span class="ok">More storage than</span> entry‑level models — 1 TB ultra‑fast NVMe.</p></div>
+        <div class="vs"><h3>Portability</h3><p><span class="ok">Lighter than</span> many 15‑inch competitors at 1.45 kg with long battery life.</p></div>
+      </div>
+    </section>
+
+    <section id="pitch" class="card sec reveal pitch">
+      <h2>Sales Pitch (2–3 minutes)</h2>
+      <p><strong>Our computer is the best because</strong> it blends speed, battery life, and a futuristic design. With a 14‑core Intel i7 and 16 GB of LPDDR5, apps open instantly and multitasking stays smooth. The <strong>1 TB SSD</strong> means <strong>you will never run out of space again</strong> for photos, videos, and projects. The <strong>15.6‑inch QHD display at 165 Hz</strong> looks clearer and smoother than standard 60 Hz screens.</p>
+      <p><strong>It will help you</strong> finish homework faster, edit videos without delays, and relax with high‑FPS gaming. <strong>It is lighter than</strong> most 15‑inch laptops so you can carry it daily. The battery <strong>lasts up to 12 hours</strong>, and fast charging gives you 50% in just 30 minutes.</p>
+      <p><strong>Compared with others</strong>, the AURORA X1 NEO <strong>is faster than</strong> typical mid‑range laptops, <strong>has more storage than</strong> many entry devices, and <strong>offers a sharper, smoother screen than</strong> most in its class. The touch screen and stylus add versatility for drawing and note‑taking.</p>
+      <p><strong>Price and name:</strong> Our computer is called <em>AURORA X1 NEO</em> and it <strong>only costs €1,199</strong>. If you want a machine that looks modern and works reliably, choose AURORA X1 NEO.</p>
+    </section>
+
+    <footer class="card sec reveal" style="text-align:center">
+      <p class="muted">Final step: After all presentations, the class will vote for the best computer and decide which one to buy.</p>
+    </footer>
+  </div>
+
+  <button class="presenter-toggle btn" id="presentBtn" title="Presenter mode">Presenter mode</button>
+
+  <script>
+    // Scroll reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') })
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Cursor glow
+    const c = document.getElementById('cursor');
+    window.addEventListener('mousemove', (e)=>{
+      c.style.left = (e.pageX-80)+'px';
+      c.style.top = (e.pageY-80)+'px';
+    });
+
+    // Presenter mode — boosts readability when presenting
+    const btn = document.getElementById('presentBtn');
+    btn.addEventListener('click', ()=>{
+      document.body.classList.toggle('presenter');
+      btn.textContent = document.body.classList.contains('presenter') ? 'Exit presenter mode' : 'Presenter mode';
+    });
+
+    // Smooth carousel mouse wheel support
+    const car = document.querySelector('.carousel');
+    car && car.addEventListener('wheel', (e)=>{
+      if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+        e.preventDefault();
+        car.scrollBy({left: e.deltaY, behavior:'smooth'});
+      }
+    }, {passive:false});
+  </script>
+</body>
+</html>
