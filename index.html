@@ -237,38 +237,55 @@
   <button class="presenter-toggle btn" id="presentBtn" title="Presenter mode">Presenter mode</button>
 
   <script>
-  (()=>{
-    // Scroll reveal (scoped)
-    const observer = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') })
-    },{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  // Guard against double-initialization if the script block is duplicated
+  if (!window.__AURORA_INIT__) {
+    window.__AURORA_INIT__ = true;
+    (function initAurora(){
+      // Wait for DOM just in case this block is moved
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAurora, { once: true });
+        return;
+      }
 
-    // Cursor glow (scoped)
-    const cursorEl = document.getElementById('cursor');
-    window.addEventListener('mousemove', (e)=>{
-      cursorEl.style.left = (e.pageX-80)+'px';
-      cursorEl.style.top = (e.pageY-80)+'px';
-    });
+      // Scroll reveal (scoped & idempotent)
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') })
+      },{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-    // Presenter mode (scoped)
-    const presentBtn = document.getElementById('presentBtn');
-    presentBtn.addEventListener('click', ()=>{
-      document.body.classList.toggle('presenter');
-      presentBtn.textContent = document.body.classList.contains('presenter') ? 'Exit presenter mode' : 'Presenter mode';
-    });
+      // Cursor glow (scoped)
+      const cursorEl = document.getElementById('cursor');
+      if (cursorEl && !cursorEl.dataset.bound){
+        window.addEventListener('mousemove', (e)=>{
+          cursorEl.style.left = (e.pageX-80)+'px';
+          cursorEl.style.top = (e.pageY-80)+'px';
+        });
+        cursorEl.dataset.bound = 'true';
+      }
 
-    // Smooth carousel mouse wheel support (scoped)
-    const carousel = document.querySelector('.carousel');
-    if (carousel) {
-      carousel.addEventListener('wheel', (e)=>{
-        if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
-          e.preventDefault();
-          carousel.scrollBy({left: e.deltaY, behavior:'smooth'});
-        }
-      }, {passive:false});
-    }
-  })();
+      // Presenter mode (scoped & guard against duplicate listeners)
+      const presentBtn = document.getElementById('presentBtn');
+      if (presentBtn && !presentBtn.dataset.bound){
+        presentBtn.addEventListener('click', ()=>{
+          document.body.classList.toggle('presenter');
+          presentBtn.textContent = document.body.classList.contains('presenter') ? 'Exit presenter mode' : 'Presenter mode';
+        });
+        presentBtn.dataset.bound = 'true';
+      }
+
+      // Smooth carousel mouse wheel support (scoped & idempotent)
+      const carousel = document.querySelector('.carousel');
+      if (carousel && !carousel.dataset.bound) {
+        carousel.addEventListener('wheel', (e)=>{
+          if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+            e.preventDefault();
+            carousel.scrollBy({left: e.deltaY, behavior:'smooth'});
+          }
+        }, {passive:false});
+        carousel.dataset.bound = 'true';
+      }
+    })();
+  }
 </script>
 </body>
 </html>
